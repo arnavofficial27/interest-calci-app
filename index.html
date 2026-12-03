@@ -1,0 +1,132 @@
+
+<html>
+    <head>
+        <title>
+            Interest Calci App
+        </title>
+        <style>
+            * {
+                font-size:30px;
+                text-align:center;
+            }
+            body {
+                background-color:azure;
+            }
+        </style>
+    </head>
+    <body>
+        <h1> Interest Calci </h1>
+        <form onsubmit="calculate()">
+            <label for="principal"> Principal </label>
+            <input type="number"
+                   step="0.01"
+                   id="principal"
+                   placeholder="Enter Principal Amount"
+            />
+            <br/><br/>
+            <label for="roi"> Rate of Interest </label>
+            <input type="number"
+                   step="0.01"
+                   id="roi"
+                   placeholder="Enter ROI"
+            />
+            <br/><br/>
+            <label for="time"> Time in Years </label>
+            <input type="number"
+                   step="0.01"
+                   id="time"
+                   placeholder="Enter Time in Years"
+            />
+            <br/><br/>
+            <input type="submit"
+                   value="Simple Interest"/>
+            <input type="submit"
+                   value="Compound Interest"/>
+        </form>
+        <h2 id="msg"></h2>
+
+        <script>
+            function calculate()
+            {
+                event.preventDefault();
+
+                let principal = document.getElementById("principal");
+                let roi = document.getElementById("roi");
+                let time = document.getElementById("time");
+                let msg = document.getElementById("msg");
+
+                if (principal.value === "")
+                {
+                    alert("principal is empty");
+                    msg.textContent = "";
+                    principal.focus();
+                    return;
+                }
+
+                let p = parseFloat(principal.value);
+
+                if (p < 1000)
+                {
+                    alert("principal shud be min Rs.1000");
+                    msg.textContent = "";
+                    principal.focus();
+                    return;
+                }
+
+                if (roi.value === "")
+                {
+                    alert("roi is empty");
+                    msg.textContent = "";
+                    roi.focus();
+                    return;
+                }
+
+                let r = parseFloat(roi.value);
+
+                if ((r < 5) || (r > 8))
+                {
+                    alert("roi can be min 5 and max 8 ");
+                    msg.textContent = "";
+                    roi.focus();
+                    return;
+                }
+
+                if (time.value === "")
+                {
+                    alert("time is empty");
+                    msg.textContent = "";
+                    time.focus();
+                    return;
+                }
+
+                let t = parseFloat(time.value);
+
+                if ((t < 1) || (t > 10))
+                {
+                    alert("time can be min 1 year and max 10 years ");
+                    msg.textContent = "";
+                    time.focus();
+                    return;
+                }
+
+                let action = document.activeElement.value;
+
+                let interest = 0.0;
+                let ans = "";
+
+                if (action === "Simple Interest")
+                {
+                    interest = (p * r * t) / 100
+                    ans = "Simple Interest Amount = " + interest.toFixed(2);
+                    msg.textContent = ans;
+                }
+                else if (action === "Compound Interest")
+                {
+                    interest = (p * ((1 + r / 100) ** t)) - p;
+                    ans = "Compound Interest Amount = " + interest.toFixed(2);
+                    msg.textContent = ans;
+                }
+            }
+        </script>
+    </body>
+</html>
